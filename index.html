@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Manager</title>
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div>
+    <div></div>
+    <div id="first-vcontent">
+      <!-- Sidebar with portfolios -->
+      <div id="list-coins">
+        <h3>All Cryptos</h3>
+        <div id="list"></div>
+      </div>
+        <div id="second-vcontent">
+          <div id="addCryptoData"><h3>Create portfolio</h4>
+          <button onclick="addPortfolioToTable()" id="Btn">Add</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="addPortfolioPage" class="hidden"></div>
+</body>
+
+
+<script>
+
+    const coinsData = {};
+    let coinCount = 0;
+    const getCoins = async () => {
+        try {
+            let response = await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd")
+            let data = await response.json();
+           
+            data.forEach(item => {
+           if(coinsData.hasOwnProperty(item.id)){
+               coinsData[item.id] = {}
+           }
+               coinsData[item.id] = item;
+
+           });
+            createCoinList();
+            coinsTable();
+        
+        } catch (error) {
+            console.log(error.message);
+        }
+    }
+    getCoins();
+    // function to display list of portfolio in side
+
+    const createCoinList = () => {
+       let coinsList = document.getElementById("list");
+       coinsList.innerHTML +=`<div class="coin-grid header">
+        <div>Name</div>
+        <div>Symbol</div>
+        <div>Current Price</div>
+        </div>`
+        for(let item in coinsData){
+          // console.log(coinsData[item])
+          coinsList.innerHTML +=`<div class="coin-grid">
+            <div id="cryptoName"><img src="${coinsData[item].image}" width="20" style="vertical-align:middle; margin-right:6px;">
+            ${coinsData[item].name}</div>
+            <div>${coinsData[item].symbol}</div>
+            <div>${coinsData[item].current_price}</div>
+            </div>`
+        }
+    }
+
+
+
+  // create portfolio
+
+const addPortfolioToTable = () => {
+    let popupPage = document.getElementById("addPortfolioPage");
+    popupPage.innerHTML="";
+    popupPage.innerHTML += `<button id="closePopupBtn" class="close-btn">X</button>`;
+    let selectHtml =`<div>
+      <label for="coinSelect">Select</label>
+      <select id="coinSelect">`;
+        for(let item in coinsData){
+          selectHtml +=`<option value="${coinsData[item].id}">${coinsData[item].name}</option>`
+        }
+        selectHtml +=`</select></div>`
+        popupPage.innerHTML +=selectHtml;
+        popupPage.innerHTML +=`<button id="Btn" onclick="onSubmit()">submit</<button>`
+        popupPage.classList.remove('hidden')
+
+     document.getElementById("closePopupBtn").onclick = () =>{
+      popupPage.classList.add('hidden')
+     }
+         console.log("added")
+} 
+
+// add one item to table
+
+const onSubmit = () =>{
+  // get the selected value
+  const selectElement = document.getElementById("coinSelect").value;
+  const coin = coinsData[selectElement]
+  let tableRow=``
+    // console.log(selectElement);
+    coinCount++;
+    tableRow +=`<tr><td>${coinCount}</td>
+      <td>${coin.name}</td>
+      <td>${coin.symbol}</td>
+      <td>${new Date().toLocaleTimeString()}</td><td><button id="Btn">Add Trade</button></td></tr>`
+     
+     document.getElementById("coinsTable").innerHTML += tableRow;
+  document.getElementById("addPortfolioPage").classList.add('hidden')
+  
+}
+
+    // niche wala table jisme added portfolio dikhenge
+    const coinsTable = () => {
+      let table =`<table>
+        <thead>
+        <tr><th>#</th>
+          <th>Name</th>
+          <th>Symbol</th>
+          <th>Created At</th></tr></thead>
+          <tbody id="coinsTable"></tbody>
+        </table>`;
+        document.getElementById("second-vcontent").innerHTML +=table;
+    }
+   
+
+</script>
+</html>
+
+

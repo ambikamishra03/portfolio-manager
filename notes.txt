@@ -1,0 +1,39 @@
+https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd
+---------------- User Portfolios -------------------------
+
+Create multiple portfolios (e.g., “Long-term”, “Intraday”, “Crypto”).
+
+Each portfolio has a name, description, and creation date.
+
+Ability to delete or rename a portfolio.
+
+----------------- Trades Inside a Portfolio ------------------
+
+Add trades (each trade = one position).
+
+Fields: Instrument name (e.g., AAPL, BTCUSDT), Entry price, Quantity, Side (Buy/Sell), Date.
+
+Edit or remove trades later.
+
+-------------------- Live Price Updates -----------------------
+
+Connect to a market data API (like Yahoo Finance, Alpha Vantage, or a mock JSON at first).
+
+Show current live price for each instrument.
+
+----------------- PnL (Profit and Loss) Tracking ------------------
+
+For each trade:
+
+Unrealized PnL = (Live Price – Entry Price) × Quantity × (Buy/Sell direction)
+
+For each portfolio:
+
+Sum of all trades’ PnL.
+
+Show percentage returns as well as absolute profit/loss.
+
+
+
+
+

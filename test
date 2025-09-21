@@ -1,0 +1,42 @@
+  add a portfolio ka button denge 
+   in that name symbol currency and created at
+   with side me add trade ka option
+   
+   left lists me kisi ko click krn pr niche trade ka chart show hona chahie
+
+
+
+
+
+   // api
+
+{
+    {
+"id": "bitcoin",
+"symbol": "btc",
+"name": "Bitcoin",
+"image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+.........
+.....},
+    {},{}.......
+}
+
+
+// saved data
+
+<!-- 
+{
+  aave: {id: 'aave',
+ symbol: 'aave', 
+ name: 'Aave', 
+ image: 'https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354',
+current_price: 300.1, …}
+algorand: 
+{id: 'algorand', 
+symbol: 'algo', 
+name: 'Algorand',
+image: 'https://coin-images.coingecko.com/coins/images/4380/large/download.png?1696504978', 
+current_price: 0.237011, 
+…}
+.....
+} -->
